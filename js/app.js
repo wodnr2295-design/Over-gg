@@ -11,6 +11,7 @@
     home: { view: "home", title: "템빨: 오버기어드 정보 · 오버기어드 시뮬레이터 | over.gg" },
     weapons: { view: "weapons", title: "무기·클래스 가이드 — 지팡이·대검·활·바이블 | over.gg" },
     simulator: { view: "simulator", title: "오버기어드·오버클럭 시뮬레이터 | over.gg" },
+    equipment: { view: "equipment", title: "장비 일반·축복 강화 시뮬레이터 | over.gg" },
     board: { view: "board", title: "공략·파티 모집 보드 | over.gg" },
     patches: { view: "patches", title: "패치·업데이트 로드맵 | over.gg" }
   };
@@ -32,7 +33,8 @@
 
   function setNav(name) {
     U.qsa("[data-route]").forEach((link) => {
-      const on = link.getAttribute("data-route") === name;
+      const route = link.getAttribute("data-route");
+      const on = route === name || (name === "equipment" && route === "simulator");
       if (on) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
@@ -166,6 +168,13 @@
     });
     data.faq.forEach((f) => {
       items.push({ type: "FAQ", title: f.q, desc: f.a, href: "#/patches", icon: "info" });
+    });
+    items.push({
+      type: "시뮬레이터",
+      title: "장비 일반·축복 강화 시뮬레이터",
+      desc: "무기·방어구·장신구·시그니처·성물·유물·곡괭이의 일반 강화·축복 강화 확률로 목표 단계 도달 확률과 시도 횟수를 계산합니다.",
+      href: "#/equipment",
+      icon: "shield"
     });
     data.boardSeed.forEach((p) => {
       items.push({

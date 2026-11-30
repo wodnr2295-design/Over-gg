@@ -532,6 +532,8 @@
           </div>
         </div>
 
+        <div class="eq-tabs-row">${OGG.equip.tabBar("simulator")}</div>
+
         <div class="notice notice-info">
           ${U.icon("check")}
           <span>

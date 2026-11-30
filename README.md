@@ -12,10 +12,12 @@ site/overgeared-gg/
 ├─ js/data.js                  데이터 로더(+ 오프라인 폴백)
 ├─ js/ads.js                   AdSense 슬롯/플레이스홀더
 ├─ js/sim.js                   오버기어드(강화 경험치)·오버클럭 시뮬레이션 모델
-├─ js/views/*.js               홈 / 무기 / 시뮬레이터 / 게시판 / 패치
+├─ js/equip-sim.js             장비 일반·축복 강화 시뮬레이션 모델(확률표·기대값·통계)
+├─ js/views/*.js               홈 / 무기 / 시뮬레이터 / 장비 강화 / 게시판 / 패치
 ├─ data/game-data.json         ★ 단일 데이터 소스
 ├─ data/game-data.fallback.js  JSON에서 자동 생성(오프라인용)
 ├─ tools/embed_data.py         폴백 재생성 스크립트
+├─ tools/qa_equipment.py       장비 강화 시뮬레이터 QA(Playwright)
 └─ assets/favicon.svg
 ```
 
@@ -71,6 +73,20 @@ python3 tools/embed_data.py
 - 기대 시도 횟수는 공식 확률 + 추정 필요 경험치로 브라우저에서 몬테카를로(2,000회)로 계산합니다.
 - 저장 키는 `ogg.sim.v2` (성공/실패 모델이던 v1과 형식이 달라 새로 시작합니다).
 
+## 장비 일반·축복 강화 모델 (`#/equipment`)
+
+| 데이터 | 위치 | 신뢰도 |
+|---|---|---|
+| 일반 강화 성공 확률(무기·방어구·장신구 / 시그니처 / 성물 / 유물 레어·에픽·유니크 / 곡괭이) | `equipEnhance.tables.general` | `official` (https://m.nexon.com/probability/8000?language=ko) |
+| 축복 강화 +1·+2·유지·파괴(초기화) 확률 | `equipEnhance.tables.blessing` | `official` (https://m.nexon.com/probability/7998?language=ko) |
+| 장비 종류·최대 단계·실패 처리 | `equipEnhance.types` | `official` |
+
+- `+N`은 `+N-1 → +N` 시도입니다. 일반 강화 실패는 파괴, 곡괭이는 `+0` 초기화(장비 유지)입니다.
+- 축복 강화는 한 번에 `+1` 또는 `+2`가 오르므로, 목표 도달 확률은 건너뛰는 단계를 반영한 DP로 계산합니다.
+- **강화석·골드 소모량과 파괴된 장비의 이후 처리는 공식 글에 없어 숫자를 만들지 않습니다.** 화면은 시도 횟수·확률만 보여 주고,
+  파괴 뒤 `복구` / `새 장비`는 이어서 해 보기 위한 시뮬레이터 선택임을 명시합니다.
+- 저장 키는 `ogg.equip.v1`입니다.
+
 ## 광고 슬롯 (AdSense 대비)
 
 - 위치: 상단 리더보드(728×90 / 모바일 320×100), 본문 인피드(반응형), 우측 사이드(300×250)
@@ -81,12 +97,13 @@ python3 tools/embed_data.py
 
 ## 검증
 
-`tools/qa.py` — Playwright로 콘솔 에러 0건, 라우팅/필터/시뮬레이터/게시판 인터랙션,
-가로 오버플로, 스크린샷(1280px · 390px)을 확인합니다.
+`tools/qa_equipment.py` — Playwright로 1280px · 360px에서 콘솔 에러·404 0건, 가로 오버플로 0건,
+장비 종류·강화 방식·단계 선택, 파괴 배너(복구·새 장비), 곡괭이 초기화, 통계 시뮬레이션,
+기존 오버기어드 슬롯 시뮬레이터·홈·패치 화면 회귀를 확인합니다.
 
 ```bash
 python3 -m pip install playwright && python3 -m playwright install chromium-headless-shell
-python3 tools/qa.py
+python3 tools/qa_equipment.py
 ```
 
 ## 법적 고지

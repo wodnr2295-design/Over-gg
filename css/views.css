@@ -1593,3 +1593,134 @@ table.exp-table tbody tr.is-active td:first-child { color: var(--gold); }
   .sc-actions .btn { flex: 1 1 100%; }
   .sc-head .badge { order: 3; }
 }
+
+/* ==========================================================================
+   SECTION — 장비 일반·축복 강화 시뮬레이터 (equip)
+   ========================================================================== */
+.eq-tabs-row { margin: 14px 0 2px; }
+.segmented a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-3);
+  transition: 0.16s var(--ease);
+}
+.segmented a svg { width: 14px; height: 14px; }
+.segmented a:hover { color: var(--text); }
+.segmented a.is-active {
+  color: #141007;
+  background: linear-gradient(180deg, #ffd979, var(--gold-2));
+  box-shadow: 0 4px 12px -6px var(--gold-glow);
+}
+.segmented button:disabled { opacity: 0.42; cursor: not-allowed; }
+
+.eq-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 560px) { .eq-form { grid-template-columns: minmax(0, 1fr); } }
+.eq-field { display: grid; gap: 6px; min-width: 0; }
+.eq-field > span {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+.eq-field .select { width: 100%; min-width: 0; }
+
+.eq-level { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 2px 0 0; }
+.eq-level .big {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.eq-level .of { font-size: 12px; color: var(--text-3); }
+.eq-level .eq-goal { margin-left: auto; font-size: 12px; color: var(--text-3); }
+.eq-level .eq-goal b { color: var(--gold); font-family: var(--mono); }
+
+.eq-oddsbar {
+  display: flex;
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+.eq-oddsbar i { display: block; height: 100%; }
+.eq-oddsbar i.is-up { background: linear-gradient(90deg, rgba(94, 230, 168, 0.55), var(--green)); }
+.eq-oddsbar i.is-hold { background: linear-gradient(90deg, rgba(243, 199, 93, 0.5), var(--gold)); }
+.eq-oddsbar i.is-fail { background: linear-gradient(90deg, rgba(255, 122, 122, 0.5), var(--red)); }
+
+.eq-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.eq-result svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.eq-result b { font-size: 13px; }
+.eq-result span { color: var(--text-3); }
+.eq-result.is-ok { color: var(--green); border-color: rgba(94, 230, 168, 0.3); background: rgba(94, 230, 168, 0.07); }
+.eq-result.is-hold { color: var(--gold); border-color: rgba(243, 199, 93, 0.3); background: rgba(243, 199, 93, 0.07); }
+.eq-result.is-fail { color: var(--red); border-color: rgba(255, 122, 122, 0.3); background: rgba(255, 122, 122, 0.07); }
+
+.eq-banner {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 122, 122, 0.35);
+  background: rgba(255, 122, 122, 0.06);
+}
+.eq-banner-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--red);
+}
+.eq-banner-head svg { width: 16px; height: 16px; }
+
+.eq-dist { display: grid; gap: 6px; }
+.eq-dist-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 48px;
+  gap: 8px;
+  align-items: center;
+  font-size: 11.5px;
+}
+.eq-dist-row .dl { color: var(--text-3); font-family: var(--mono); }
+.eq-dist-row .db { height: 8px; border-radius: 5px; background: rgba(255, 255, 255, 0.05); overflow: hidden; }
+.eq-dist-row .db i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-2), var(--gold)); }
+.eq-dist-row .dc { text-align: right; color: var(--text-3); font-size: 10.5px; }
+
+.eq-restart {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--line-2);
+  background: rgba(12, 21, 37, 0.6);
+}
+.eq-restart .mk {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--text-3);
+  letter-spacing: 0.03em;
+}
+.eq-restart .mk svg { width: 12px; height: 12px; }
+.eq-restart .mv { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--gold); }

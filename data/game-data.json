@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-11-29T05:55:00+09:00",
+  "updatedAt": "2026-11-30T11:30:00+09:00",
   "updatePolicy": {
     "owner": "over.gg (비공식 팬 프로젝트)",
     "note": "이 파일이 사이트의 단일 데이터 소스입니다. 공지/패치 크롤러나 스케줄 액션이 이 JSON만 갱신하면 사이트 전체가 즉시 최신화됩니다. 갱신 후 tools/embed_data.py를 실행하면 file:// 로 열 때 쓰는 폴백 스냅샷도 함께 갱신됩니다.",
@@ -1408,6 +1408,450 @@
             "rate": 20
           }
         ]
+      }
+    ]
+  },
+  "equipEnhance": {
+    "confidence": "official",
+    "checkedAt": "2026-11-30",
+    "title": "장비 일반 강화 · 장비 축복 강화 확률",
+    "maxLevel": 12,
+    "note": "넥슨 확률형 아이템 공개 페이지의 '장비 일반 강화'와 '장비 축복 강화' 표를 그대로 옮겼습니다. '+N'은 +N-1 에서 +N 으로 올리는 시도입니다. 일반 강화는 실패하면 파괴되고(곡괭이는 +0 초기화로 장비가 남습니다), 축복 강화는 한 번의 시도에 강화 1 증가·강화 2 증가·유지·파괴(곡괭이는 초기화) 중 하나가 정해집니다. 재료(강화석·골드) 소모량과 파괴된 장비의 이후 처리(소멸·복구)는 공식 글에 없어 시뮬레이터가 임의로 정하지 않고, 시도 횟수만 셉니다.",
+    "materialNote": "강화석·골드 소모량은 공식 미공개 · 시도 횟수와 확률만 계산합니다",
+    "destroyNote": "파괴된 뒤 장비가 어떻게 되는지(소멸·복구·잔여물)는 공식 글에 없습니다. 시뮬레이터의 '복구'와 '새 장비'는 이어서 해 보기 위한 선택입니다.",
+    "sources": {
+      "general": {
+        "label": "장비 일반 강화",
+        "url": "https://m.nexon.com/probability/8000?language=ko"
+      },
+      "blessing": {
+        "label": "장비 축복 강화",
+        "url": "https://m.nexon.com/probability/7998?language=ko"
+      },
+      "overgeared": {
+        "label": "오버기어드 강화",
+        "url": "https://m.nexon.com/probability/8012?language=ko"
+      }
+    },
+    "tables": {
+      "general": {
+        "normal": {
+          "maxLevel": 12,
+          "failKind": "파괴",
+          "success": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            60,
+            35,
+            20,
+            12,
+            7,
+            3,
+            1
+          ]
+        },
+        "signature": {
+          "maxLevel": 12,
+          "failKind": "파괴",
+          "success": [
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            100,
+            20,
+            12,
+            7,
+            3,
+            1
+          ]
+        },
+        "holy": {
+          "maxLevel": 12,
+          "failKind": "파괴",
+          "success": [
+            80,
+            60,
+            50,
+            40,
+            30,
+            20,
+            20,
+            20,
+            15,
+            15,
+            10,
+            10
+          ]
+        },
+        "relicRare": {
+          "maxLevel": 10,
+          "failKind": "파괴",
+          "success": [
+            95,
+            95,
+            95,
+            95,
+            75,
+            75,
+            75,
+            55,
+            55,
+            55
+          ]
+        },
+        "relicEpic": {
+          "maxLevel": 10,
+          "failKind": "파괴",
+          "success": [
+            85,
+            85,
+            85,
+            85,
+            60,
+            60,
+            60,
+            40,
+            40,
+            40
+          ]
+        },
+        "relicUnique": {
+          "maxLevel": 10,
+          "failKind": "파괴",
+          "success": [
+            60,
+            60,
+            60,
+            60,
+            40,
+            40,
+            40,
+            15,
+            15,
+            15
+          ]
+        },
+        "pickaxe": {
+          "maxLevel": 12,
+          "failKind": "초기화",
+          "success": [
+            100,
+            50,
+            50,
+            33,
+            33,
+            25,
+            25,
+            20,
+            20,
+            17,
+            17,
+            14
+          ]
+        }
+      },
+      "blessing": {
+        "normal": {
+          "maxLevel": 12,
+          "failKind": "파괴",
+          "rows": [
+            {
+              "inc1": 70,
+              "inc2": 30
+            },
+            {
+              "inc1": 70,
+              "inc2": 30
+            },
+            {
+              "inc1": 70,
+              "inc2": 30
+            },
+            {
+              "inc1": 70,
+              "inc2": 30
+            },
+            {
+              "inc1": 70,
+              "inc2": 30
+            },
+            {
+              "inc1": 42,
+              "inc2": 18,
+              "hold": 5,
+              "fail": 35
+            },
+            {
+              "inc1": 24.5,
+              "inc2": 10.5,
+              "hold": 5,
+              "fail": 60
+            },
+            {
+              "inc1": 14,
+              "inc2": 6,
+              "hold": 5,
+              "fail": 75
+            },
+            {
+              "inc1": 8.4,
+              "inc2": 3.6,
+              "hold": 5,
+              "fail": 83
+            },
+            {
+              "inc1": 4.9,
+              "inc2": 2.1,
+              "hold": 5,
+              "fail": 88
+            },
+            {
+              "inc1": 2.1,
+              "inc2": 0.9,
+              "hold": 5,
+              "fail": 92
+            },
+            {
+              "inc1": 1,
+              "hold": 5,
+              "fail": 94
+            }
+          ]
+        },
+        "signature": {
+          "maxLevel": 12,
+          "failKind": "파괴",
+          "rows": [
+            {
+              "inc1": 70,
+              "inc2": 30
+            },
+            {
+              "inc1": 70,
+              "inc2": 30
+            },
+            {
+              "inc1": 70,
+              "inc2": 30
+            },
+            {
+              "inc1": 70,
+              "inc2": 30
+            },
+            {
+              "inc1": 70,
+              "inc2": 30
+            },
+            {
+              "inc1": 70,
+              "inc2": 30
+            },
+            {
+              "inc1": 70,
+              "inc2": 30
+            },
+            {
+              "inc1": 14,
+              "inc2": 6,
+              "hold": 5,
+              "fail": 75
+            },
+            {
+              "inc1": 8.4,
+              "inc2": 3.6,
+              "hold": 5,
+              "fail": 83
+            },
+            {
+              "inc1": 4.9,
+              "inc2": 2.1,
+              "hold": 5,
+              "fail": 88
+            },
+            {
+              "inc1": 2.1,
+              "inc2": 0.9,
+              "hold": 5,
+              "fail": 92
+            },
+            {
+              "inc1": 1,
+              "hold": 5,
+              "fail": 94
+            }
+          ]
+        },
+        "pickaxe": {
+          "maxLevel": 12,
+          "failKind": "초기화",
+          "rows": [
+            {
+              "inc1": 70,
+              "inc2": 30
+            },
+            {
+              "inc1": 35,
+              "inc2": 15,
+              "hold": 5,
+              "fail": 45
+            },
+            {
+              "inc1": 35,
+              "inc2": 15,
+              "hold": 5,
+              "fail": 45
+            },
+            {
+              "inc1": 23,
+              "inc2": 10,
+              "hold": 5,
+              "fail": 62
+            },
+            {
+              "inc1": 23,
+              "inc2": 10,
+              "hold": 5,
+              "fail": 62
+            },
+            {
+              "inc1": 18,
+              "inc2": 8,
+              "hold": 5,
+              "fail": 69
+            },
+            {
+              "inc1": 18,
+              "inc2": 8,
+              "hold": 5,
+              "fail": 69
+            },
+            {
+              "inc1": 14,
+              "inc2": 6,
+              "hold": 5,
+              "fail": 75
+            },
+            {
+              "inc1": 14,
+              "inc2": 6,
+              "hold": 5,
+              "fail": 75
+            },
+            {
+              "inc1": 12,
+              "inc2": 5,
+              "hold": 5,
+              "fail": 78
+            },
+            {
+              "inc1": 12,
+              "inc2": 5,
+              "hold": 5,
+              "fail": 78
+            },
+            {
+              "inc1": 14,
+              "hold": 5,
+              "fail": 81
+            }
+          ]
+        }
+      }
+    },
+    "types": [
+      {
+        "id": "weapon",
+        "name": "무기",
+        "group": "장비",
+        "icon": "greatsword",
+        "general": "normal",
+        "blessing": "normal"
+      },
+      {
+        "id": "armor",
+        "name": "방어구",
+        "group": "장비",
+        "icon": "armor",
+        "general": "normal",
+        "blessing": "normal"
+      },
+      {
+        "id": "accessory",
+        "name": "장신구",
+        "group": "장비",
+        "icon": "amulet",
+        "general": "normal",
+        "blessing": "normal"
+      },
+      {
+        "id": "sigWeapon",
+        "name": "시그니처 무기",
+        "group": "시그니처",
+        "icon": "greatsword",
+        "general": "signature",
+        "blessing": "signature"
+      },
+      {
+        "id": "sigArmor",
+        "name": "시그니처 방어구",
+        "group": "시그니처",
+        "icon": "armor",
+        "general": "signature",
+        "blessing": "signature"
+      },
+      {
+        "id": "sigAccessory",
+        "name": "시그니처 장신구",
+        "group": "시그니처",
+        "icon": "amulet",
+        "general": "signature",
+        "blessing": "signature"
+      },
+      {
+        "id": "holy",
+        "name": "성물",
+        "group": "성물",
+        "icon": "spark",
+        "general": "holy",
+        "blessing": null
+      },
+      {
+        "id": "relicRare",
+        "name": "유물 · 레어",
+        "group": "유물",
+        "icon": "crown",
+        "general": "relicRare",
+        "blessing": null
+      },
+      {
+        "id": "relicEpic",
+        "name": "유물 · 에픽",
+        "group": "유물",
+        "icon": "crown",
+        "general": "relicEpic",
+        "blessing": null
+      },
+      {
+        "id": "relicUnique",
+        "name": "유물 · 유니크",
+        "group": "유물",
+        "icon": "crown",
+        "general": "relicUnique",
+        "blessing": null
+      },
+      {
+        "id": "pickaxe",
+        "name": "곡괭이",
+        "group": "곡괭이",
+        "icon": "hammer",
+        "general": "pickaxe",
+        "blessing": "pickaxe"
       }
     ]
   },
