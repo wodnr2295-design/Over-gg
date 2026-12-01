@@ -659,6 +659,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   line-height: 1.6;
 }
 .notice svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--gold); margin-top: 2px; }
+.notice > span { min-width: 0; overflow-wrap: anywhere; }
 .notice b { color: var(--gold); font-weight: 700; }
 .notice-info { border-color: rgba(86, 230, 255, 0.22); background: rgba(86, 230, 255, 0.05); color: #c9eef7; }
 .notice-info svg { color: var(--cyan); }
