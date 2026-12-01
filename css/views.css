@@ -1410,7 +1410,9 @@ table.exp-table tbody tr.is-active td:first-child { color: var(--gold); }
   background: var(--text-4);
 }
 
-.patch-card { display: grid; gap: 12px; padding: 20px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(180deg, rgba(16, 27, 48, 0.65), rgba(9, 15, 27, 0.75)); }
+.patch-card {
+  overflow-wrap: anywhere;
+} display: grid; gap: 12px; padding: 20px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(180deg, rgba(16, 27, 48, 0.65), rgba(9, 15, 27, 0.75)); }
 .patch-card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .vtag {
   font-family: var(--mono);
