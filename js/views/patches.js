@@ -57,23 +57,32 @@
       .join("");
   }
 
+  /* 현황 3종 — 확인 중(fixing) · 수정 예정(scheduled) · 완료(done) */
+  const ISSUE_STATUS = {
+    done: { label: "완료", badge: "badge-green", cls: "is-done", appliedLabel: "적용" },
+    scheduled: { label: "수정 예정", badge: "badge-cyan", cls: "is-scheduled", appliedLabel: "적용 예정" },
+    fixing: { label: "확인 중", badge: "badge-soft-gold", cls: "", appliedLabel: "적용" }
+  };
+  const statusOf = (i) => ISSUE_STATUS[i.status] || ISSUE_STATUS.fixing;
+
   function issueCards(data) {
     const group = data.knownIssues || {};
     const list = group.items || [];
     if (!list.length) return "";
     return list
-      .map(
-        (i) => `
-      <article class="issue-card ${i.status === "done" ? "is-done" : ""}">
+      .map((i) => {
+        const st = statusOf(i);
+        return `
+      <article class="issue-card ${st.cls}">
         <div class="issue-head">
           <span class="badge badge-ghost">${U.esc(i.category)}</span>
           <h3>${U.esc(i.title)}</h3>
-          <span class="badge ${i.status === "done" ? "badge-green" : "badge-soft-gold"}">${i.status === "done" ? "완료" : "확인 중"}</span>
-          <span class="tiny dim mono">등록 ${U.formatDate(i.registeredAt)}${i.appliedAt ? ` · 적용 ${U.formatDate(i.appliedAt)}` : ""}</span>
+          <span class="badge ${st.badge}">${st.label}</span>
+          <span class="tiny dim mono">등록 ${U.formatDate(i.registeredAt)}${i.appliedAt ? ` · ${st.appliedLabel} ${U.formatDate(i.appliedAt)}` : ""}</span>
         </div>
         <p class="issue-answer">${U.esc(i.answer)}</p>
-      </article>`
-      )
+      </article>`;
+      })
       .join("");
   }
 
@@ -81,8 +90,10 @@
     const group = data.knownIssues || {};
     const list = group.items || [];
     if (!list.length) return "";
-    const fixing = list.filter((i) => i.status !== "done").length;
-    const done = list.length - fixing;
+    const count = (s) => list.filter((i) => statusOf(i).label === s).length;
+    const fixing = count("확인 중");
+    const scheduled = count("수정 예정");
+    const done = count("완료");
     return `
       <section class="section" id="known-issues">
         <div class="section-head">
@@ -96,6 +107,7 @@
           </div>
           <div class="row-wrap" style="gap:6px">
             <span class="badge badge-soft-gold">확인 중 ${fixing}</span>
+            ${scheduled ? `<span class="badge badge-cyan">수정 예정 ${scheduled}</span>` : ""}
             <span class="badge badge-green">완료 ${done}</span>
           </div>
         </div>
@@ -103,7 +115,7 @@
         <div class="notice notice-warn">
           ${U.icon("alert")}
           <span>
-            ${U.esc(U.formatDate(group.checkedAt))} 기준 ${list.length}건을 확인했습니다. 수정 전 거래로 부족하게 정산된 금액처럼 <b>사후 지급이 걸린 항목</b>도 있으니, 우편함과 공식 게시판에서 처리 결과를 다시 확인하는 편이 좋습니다.
+            ${U.esc(U.formatDate(group.checkedAt))} 기준 ${list.length}건을 확인했습니다(공식 게시판 3페이지를 모두 확인했고, 페이지 경계에 한 항목이 겹쳐 실려 있어 중복을 제외한 수치입니다). 수정 전 거래로 부족하게 정산된 금액처럼 <b>사후 지급이 걸린 항목</b>도 있으니, 우편함과 공식 게시판에서 처리 결과를 다시 확인하는 편이 좋습니다.
             ${group.sourceUrl ? `<a href="${U.esc(group.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="link-arrow" style="font-size:11px;margin-left:4px">${U.esc(group.sourceLabel || "공식 게시판")} ${U.icon("external")}</a>` : ""}
           </span>
         </div>
